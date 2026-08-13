@@ -55,7 +55,7 @@
     .logo {
       font-size: 24px;
       font-weight: bold;
-      color: #ffb400;
+      color: #007bff; /* Diubah ke Biru */
       display: flex;
       align-items: center;
       gap: 10px;
@@ -82,7 +82,7 @@
     }
 
     .nav-links a:hover {
-      color: #ffb400;
+      color: #007bff; /* Diubah ke Biru */
     }
 
     /* SUBMENU / DROPDOWN (Sembunyi secara default) */
@@ -110,7 +110,7 @@
 
     .dropdown-menu li a:hover {
       background-color: #333;
-      color: #ffb400;
+      color: #007bff; /* Diubah ke Biru */
     }
 
     /* Class untuk menampilkan dropdown saat dipilih/diklik */
@@ -152,8 +152,8 @@
     }
 
     .btn-buy {
-      background-color: #ffb400;
-      color: #000;
+      background-color: #007bff; /* Diubah ke Biru */
+      color: #fff; /* Teks diubah jadi Putih biar kontras */
       padding: 12px 30px;
       font-weight: bold;
       border: none;
@@ -161,6 +161,11 @@
       cursor: pointer;
       text-transform: uppercase;
       font-size: 13px;
+      transition: background 0.3s;
+    }
+
+    .btn-buy:hover {
+      background-color: #0056b3; /* Biru Lebih Gelap saat Hover */
     }
 
     /* Modul Informasi Tambahan yang Muncul saat Card Ditinjau/Diklik */
@@ -168,8 +173,8 @@
       display: none; /* Sembunyi secara default */
       margin-top: 20px;
       padding: 15px;
-      background: rgba(255, 180, 0, 0.2);
-      border-left: 4px solid #ffb400;
+      background: rgba(0, 123, 255, 0.2); /* Diubah ke Transparan Biru */
+      border-left: 4px solid #007bff; /* Diubah ke Biru */
       border-radius: 4px;
     }
 
@@ -205,7 +210,7 @@
 
     .feature-icon {
       font-size: 30px;
-      color: #ffb400;
+      color: #007bff; /* Diubah ke Biru */
     }
 
     .feature-info h4 {
@@ -215,7 +220,7 @@
     }
 
     .feature-info span {
-      color: #ffb400;
+      color: #007bff; /* Diubah ke Biru */
       font-size: 11px;
       text-transform: uppercase;
       font-weight: bold;
@@ -226,7 +231,7 @@
 
   <header>
     <div class="top-bar">
-      <div>Ada pertanyaan? 📞 (021) 123 456 789 | ✉️ info@sekolah.sch.id</div>
+      <div>Ada pertanyaan? 📞 (021) 123 456 789 | ✉️ info@sekolah.SMKN 1 GARUT.id</div>
       <div class="auth-links">
         <a href="#">Register</a>
         <a href="#">Login</a>

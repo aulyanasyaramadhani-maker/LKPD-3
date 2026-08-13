@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil SMKN 1 GARUT - Eduma</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: #fff;
+      background-color: #111;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: rgba(0, 0, 0, 0.85);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 5%;
+      font-size: 12px;
+      color: #ccc;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .top-bar .auth-links a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 15px;
+    }
+
+    .main-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffb400; /* Kuning Emas */
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #ffb400; /* Kuning Emas */
+    }
+
+    /* SUBMENU / DROPDOWN */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #222;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.5);
+      list-style: none;
+      padding: 10px 0;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 8px 15px;
+      font-size: 12px;
+      color: #fff;
+      text-transform: none;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #333;
+      color: #ffb400; /* Kuning Emas */
+    }
+
+    .dropdown-menu.show {
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('smea.jpg') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 10%;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      margin-top: 60px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: #ddd;
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    .btn-buy {
+      background-color: #ffb400; /* Kuning Emas */
+      color: #000; /* Teks Hitam Pekat */
+      padding: 12px 30px;
+      font-weight: bold;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: 13px;
+      transition: background 0.3s;
+    }
+
+    .btn-buy:hover {
+      background-color: #e09e00; /* Kuning Lebih Gelap saat Hover */
+    }
+
+    /* Modul Informasi Tambahan */
+    .info-box {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 180, 0, 0.2); /* Transparan Kuning */
+      border-left: 4px solid #ffb400; /* Kuning Emas */
+      border-radius: 4px;
+    }
+
+    .info-box.active {
+      display: block;
+    }
+
+    /* Features Bar */
+    .features-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(0, 0, 0, 0.8);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .feature-card {
+      padding: 25px 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      color: #ffb400; /* Kuning Emas */
+    }
+
+    .feature-info h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .feature-info span {
+      color: #ffb400; /* Kuning Emas */
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <div>Ada pertanyaan? 📞 (021) 123 456 789 | ✉️ info@sekolah.SMKN 1 GARUT.id</div>
+      <div class="auth-links">
+        <a href="#">Register</a>
+        <a href="#">Login</a>
+      </div>
+    </div>
+    
+    <nav class="main-nav">
+      <div class="logo">🎓 Smkn 1 Garut</div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li>
+          <a href="#" onclick="toggleDropdown(event)">Jurusan ▾</a>
+          <ul class="dropdown-menu" id="jurusanMenu">
+            <li><a href="#">Teknik Komputer</a></li>
+            <li><a href="#">Akuntansi</a></li>
+            <li><a href="#">Pemasaran</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Fasilitas</a></li>
+        <li><a href="#">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">Tema Terbaik Untuk</p>
+      <h1 class="hero-title">Pendidikan & Sekolah</h1>
+      <button class="btn-buy">Daftar Sekarang</button>
+
+      <div id="infoBox" class="info-box">
+        <h3 id="infoTitle">Judul Informasi</h3>
+        <p id="infoDesc">Deskripsi detail akan muncul di sini saat Anda memilih salah satu menu di bawah.</p>
+      </div>
+    </div>
+
+    <div class="features-bar">
+      <div class="feature-card" onclick="showDetail('Pengajar Profesional', 'Sekolah kami memiliki guru-guru bersertifikasi dan berpengalaman di bidangnya.')">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-info">
+          <h4>Pengajar Profesional</h4>
+          <span>Klik untuk detail &rsaquo;</span>
+        </div>
+      </div>
+
+      <div class="feature-card" onclick="showDetail('Pembelajaran Online', 'Tersedia platform e-learning 24/7 untuk mendukung kegiatan belajar siswa.')">
+        <div class="feature-icon">📖</div>
+        <div class="feature-info">
+          <h4>Pembelajaran Online</h4>
+          <span>Klik untuk detail &rsaquo;</span>
+        </div>
+      </div>
+
+      <div class="feature-card" onclick="showDetail('Perpustakaan Lengkap', 'Fasilitas buku fisik dan digital (e-book) lengkap untuk semua jurusan.')">
+        <div class="feature-icon">📚</div>
+        <div class="feature-info">
+          <h4>Perpustakaan Lengkap</h4>
+          <span>Klik untuk detail &rsaquo;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleDropdown(event) {
+      event.preventDefault();
+      var menu = document.getElementById("jurusanMenu");
+      menu.classList.toggle("show");
+    }
+
+    window.onclick = function(event) {
+      if (!event.target.matches('.nav-links a')) {
+        var dropdowns = document.getElementsByClassName("dropdown-menu");
+        for (var i = 0; i < dropdowns.length; i++) {
+          var openDropdown = dropdowns[i];
+          if (openDropdown.classList.contains('show')) {
+            openDropdown.classList.remove('show');
+          }
+        }
+      }
+    }
+
+    function showDetail(title, description) {
+      var infoBox = document.getElementById("infoBox");
+      var infoTitle = document.getElementById("infoTitle");
+      var infoDesc = document.getElementById("infoDesc");
+
+      infoTitle.innerText = title;
+      infoDesc.innerText = description;
+      infoBox.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
